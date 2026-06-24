@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Italy Condotel Darasa — Luxury in Batangas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== TOKENS ===== */
+    :root {
+      --ink:     #0a0a0f;
+      --ink-60:  rgba(10,10,15,0.6);
+      --cream:   #f7f3ee;
+      --gold:    #c9a84c;
+      --gold-light: #e8c96e;
+      --glass-bg: rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.18);
+      --glass-dark: rgba(10,10,15,0.55);
+      --glass-dark-border: rgba(255,255,255,0.10);
+      --booking-blue: #003580;
+      --booking-score: #003580;
+      --ease: cubic-bezier(0.22,1,0.36,1);
+      --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display:block; max-width:100%; }
+
+    /* ===== NOISE TEXTURE OVERLAY ===== */
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:9999;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      padding: 20px 48px;
+      display: flex; align-items:center; justify-content:space-between;
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      background: rgba(10,10,15,0.45);
+      border-bottom: 1px solid var(--glass-dark-border);
+      transition: padding 0.4s var(--ease);
+    }
+    .nav.scrolled { padding: 14px 48px; }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300; letter-spacing: 0.12em;
+      color: var(--gold-light);
+    }
+    .nav-logo span { font-style:italic; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a {
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform:uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.2s;
+      position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px;
+      background: var(--gold); transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover { color:#fff; }
+    .nav-links a:hover::after { width:100%; }
+    .nav-book {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--ink) !important;
+      padding: 10px 24px; border-radius:100px;
+      font-size: 0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s;
+    }
+    .nav-book:hover { transform:scale(1.05); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+    .nav-book::after { display:none !important; }
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .nav-hamburger span { width:24px; height:1px; background:#fff; transition:0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+    .hero-video {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    }
+    .hero-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(180deg,
+        rgba(10,10,15,0.35) 0%,
+        rgba(10,10,15,0.5) 60%,
+        rgba(10,10,15,0.85) 100%);
+    }
+    .hero-content {
+      position:relative; z-index:2;
+      text-align:center; padding: 0 24px; max-width:880px;
+    }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
+      color: var(--gold-light); margin-bottom:28px;
+      opacity:0; transform:translateY(20px);
+      animation: fadeUp 0.8s 0.3s var(--ease) forwards;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content:''; width:32px; height:1px; background: var(--gold);
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300; line-height: 1.08;
+      color: #fff; margin-bottom:24px;
+      opacity:0; transform:translateY(30px);
+      animation: fadeUp 0.9s 0.5s var(--ease) forwards;
+    }
+    .hero-h1 em { font-style:italic; color: var(--gold-light); }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.7);
+      font-weight:300; margin-bottom:44px;
+      opacity:0; transform:translateY(20px);
+      animation: fadeUp 0.8s 0.7s var(--ease) forwards;
+    }
+    .hero-ctas {
+      display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+      opacity:0; transform:translateY(20px);
+      animation: fadeUp 0.8s 0.9s var(--ease) forwards;
+    }
+    .btn-glass {
+      padding: 14px 36px; border-radius:100px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color:#fff; font-family:'DM Sans',sans-serif;
+      font-size:0.85rem; font-weight:500; letter-spacing:0.06em;
+      cursor:pointer; transition: all 0.25s var(--ease);
+    }
+    .btn-glass:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .btn-gold {
+      padding: 14px 36px; border-radius:100px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: none; color: var(--ink);
+      font-family:'DM Sans',sans-serif;
+      font-size:0.85rem; font-weight:600; letter-spacing:0.06em;
+      cursor:pointer; transition: all 0.25s var(--ease-spring);
+    }
+    .btn-gold:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 32px rgba(201,168,76,0.45); }
+
+    .hero-scroll {
+      position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+      z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px;
+      color: rgba(255,255,255,0.5); font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase;
+      animation: fadeIn 1s 1.5s both;
+    }
+    .hero-scroll-line {
+      width:1px; height:48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 1.5s 1.5s var(--ease) infinite;
+    }
+
+    /* ===== BOOKING WIDGET ===== */
+    .booking-strip {
+      position: relative; z-index: 10;
+      margin-top: -1px;
+      padding: 0 48px 60px;
+      background: linear-gradient(to bottom, var(--ink) 0%, #0f0f18 100%);
+    }
+    .booking-card {
+      max-width: 1100px; margin: 0 auto;
+      background: var(--glass-dark);
+      backdrop-filter: blur(32px) saturate(1.3);
+      -webkit-backdrop-filter: blur(32px) saturate(1.3);
+      border: 1px solid var(--glass-dark-border);
+      border-radius: 20px;
+      padding: 36px 40px;
+    }
+    .booking-label {
+      font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+      color: var(--gold-light); margin-bottom:20px;
+    }
+    .booking-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 120px 120px 1.4fr auto;
+      gap: 12px; align-items: end;
+    }
+    .booking-field label {
+      display:block; font-size:0.7rem; color:rgba(255,255,255,0.5);
+      letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;
+    }
+    .booking-field input, .booking-field select {
+      width:100%; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius:10px; padding:12px 14px;
+      color:#fff; font-family:'DM Sans',sans-serif; font-size:0.9rem;
+      outline:none; transition: border-color 0.2s, background 0.2s;
+    }
+    .booking-field input:focus, .booking-field select:focus {
+      border-color: var(--gold); background: rgba(201,168,76,0.07);
+    }
+    .booking-field select option { background:#1a1a2e; color:#fff; }
+    .booking-submit {
+      padding: 13px 28px; border-radius:12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border:none; color:var(--ink);
+      font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:600;
+      cursor:pointer; white-space:nowrap;
+      transition: all 0.2s var(--ease-spring);
+    }
+    .booking-submit:hover { transform:scale(1.04); box-shadow:0 8px 24px rgba(201,168,76,0.4); }
+
+    /* ===== SECTION SHARED ===== */
+    .section { padding: 96px 48px; }
+    .section-inner { max-width:1100px; margin:0 auto; }
+    .section-eyebrow {
+      font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase;
+      color:var(--gold-light); margin-bottom:14px;
+    }
+    .section-h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight:300; line-height:1.1;
+      color:#fff; margin-bottom:20px;
+    }
+    .section-h2 em { font-style:italic; color:var(--gold-light); }
+    .section-sub {
+      font-size:1rem; color:rgba(255,255,255,0.5);
+      max-width:560px; line-height:1.7; margin-bottom:56px;
+    }
+
+    /* ===== STATS BAND ===== */
+    .stats-band {
+      background: rgba(201,168,76,0.06);
+      border-top:1px solid rgba(201,168,76,0.15);
+      border-bottom:1px solid rgba(201,168,76,0.15);
+      padding: 48px;
+    }
+    .stats-grid {
+      max-width:1100px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:1px; background: rgba(255,255,255,0.07);
+    }
+    .stat-item {
+      background:var(--ink); padding:32px;
+      text-align:center;
+    }
+    .stat-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size: 3rem; font-weight:300; color:var(--gold-light);
+      line-height:1;
+    }
+    .stat-lbl {
+      font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+      color:rgba(255,255,255,0.45); margin-top:8px;
+    }
+
+    /* ===== ROOMS ===== */
+    .rooms-section { background: #0f0f18; }
+    .rooms-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+    .room-card {
+      border-radius:16px; overflow:hidden;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor:pointer;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s;
+    }
+    .room-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 56px rgba(0,0,0,0.5);
+    }
+    .room-img { height:200px; overflow:hidden; position:relative; }
+    .room-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s var(--ease); }
+    .room-card:hover .room-img img { transform:scale(1.06); }
+    .room-badge {
+      position:absolute; top:12px; right:12px;
+      background: var(--glass-dark); backdrop-filter:blur(12px);
+      border:1px solid var(--glass-dark-border);
+      padding:4px 10px; border-radius:100px;
+      font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+      color:var(--gold-light);
+    }
+    .room-body { padding:20px 22px 22px; }
+    .room-title { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:400; color:#fff; margin-bottom:6px; }
+    .room-capacity { font-size:0.78rem; color:rgba(255,255,255,0.4); margin-bottom:12px; }
+    .room-amenities { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+    .room-tag {
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+      border-radius:6px; padding:3px 10px;
+      font-size:0.72rem; color:rgba(255,255,255,0.6);
+    }
+    .room-footer { display:flex; align-items:center; justify-content:space-between; }
+    .room-price { font-size:1.1rem; font-weight:600; color:var(--gold-light); }
+    .room-price span { font-size:0.72rem; color:rgba(255,255,255,0.4); font-weight:300; }
+    .room-btn {
+      padding:7px 16px; border-radius:8px;
+      background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.3);
+      color:var(--gold-light); font-size:0.75rem; font-weight:500;
+      cursor:pointer; transition:all 0.2s;
+    }
+    .room-btn:hover { background:rgba(201,168,76,0.22); }
+
+    /* ===== AMENITIES ===== */
+    .amenities-section { background: var(--ink); }
+    .amenities-grid {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:1px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); border-radius:16px; overflow:hidden;
+    }
+    .amenity-card {
+      background:var(--ink); padding:32px 24px;
+      transition: background 0.3s;
+    }
+    .amenity-card:hover { background:#141420; }
+    .amenity-icon { font-size:2rem; margin-bottom:14px; }
+    .amenity-title { font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:6px; }
+    .amenity-desc { font-size:0.8rem; color:rgba(255,255,255,0.4); line-height:1.6; }
+
+    /* ===== REVIEWS (Booking.com style) ===== */
+    .reviews-section { background:#0f0f18; }
+    .reviews-header {
+      display:grid; grid-template-columns:auto 1fr;
+      gap:40px; align-items:start; margin-bottom:48px;
+    }
+    /* Score panel */
+    .score-panel {
+      background: var(--glass-dark);
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius:16px; padding:28px 32px;
+      min-width:260px;
+    }
+    .score-big {
+      display:flex; align-items:center; gap:16px; margin-bottom:8px;
+    }
+    .score-num {
+      width:60px; height:60px; border-radius:12px;
+      background:var(--booking-blue);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem; font-weight:700; color:#fff;
+      flex-shrink:0;
+    }
+    .score-label { font-size:1.4rem; font-weight:600; color:#fff; }
+    .score-count { font-size:0.82rem; color:rgba(255,255,255,0.5); }
+    .score-authentic {
+      display:flex; align-items:center; gap:6px; margin-bottom:24px;
+      font-size:0.78rem; color:#4caf9a; margin-top:4px;
+    }
+    .score-authentic svg { flex-shrink:0; }
+    .score-divider { height:1px; background:rgba(255,255,255,0.08); margin-bottom:20px; }
+    .score-cats { display:flex; flex-direction:column; gap:14px; }
+    .score-cats-title { font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:4px; }
+    .score-cat-row { display:contents; }
+    .score-cats-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; }
+    .score-cat {  }
+    .score-cat-name { font-size:0.8rem; color:rgba(255,255,255,0.7); margin-bottom:4px; display:flex; justify-content:space-between; }
+    .score-cat-name strong { color:#fff; }
+    .score-bar-bg {
+      height:4px; border-radius:4px; background:rgba(255,255,255,0.1); overflow:hidden;
+    }
+    .score-bar-fill {
+      height:100%; border-radius:4px;
+      background:var(--booking-blue);
+      transition: width 1.2s var(--ease);
+      width:0;
+    }
+    /* Reviews right panel */
+    .reviews-right { }
+    .reviews-cards { display:flex; flex-direction:column; gap:16px; }
+    .review-card {
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:14px; padding:22px 24px;
+      transition: border-color 0.2s, transform 0.2s var(--ease);
+    }
+    .review-card:hover { border-color:rgba(201,168,76,0.3); transform:translateX(4px); }
+    .review-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
+    .review-meta { display:flex; gap:12px; align-items:center; }
+    .review-avatar {
+      width:40px; height:40px; border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--gold-light));
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.9rem; font-weight:700; color:var(--ink); flex-shrink:0;
+    }
+    .review-name { font-size:0.9rem; font-weight:600; color:#fff; }
+    .review-origin { font-size:0.75rem; color:rgba(255,255,255,0.4); }
+    .review-score-badge {
+      background:var(--booking-blue); color:#fff;
+      padding:4px 10px; border-radius:8px;
+      font-size:0.9rem; font-weight:700; flex-shrink:0;
+    }
+    .review-title { font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:6px; }
+    .review-text { font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.65; }
+    .review-date { font-size:0.72rem; color:rgba(255,255,255,0.3); margin-top:10px; }
+    /* Add review CTA */
+    .review-add-btn {
+      margin-top:24px;
+      padding:13px 28px; border-radius:100px;
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+      color:#fff; font-size:0.82rem; font-weight:500;
+      cursor:pointer; transition:all 0.2s;
+    }
+    .review-add-btn:hover { background:rgba(255,255,255,0.12); }
+
+    /* ===== GALLERY ===== */
+    .gallery-section { background:var(--ink); }
+    .gallery-masonry {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows: 220px 220px;
+      gap:12px;
+    }
+    .gallery-item { border-radius:12px; overflow:hidden; position:relative; cursor:zoom-in; }
+    .gallery-item:first-child { grid-column:1/3; grid-row:1/3; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s var(--ease); }
+    .gallery-item:hover img { transform:scale(1.06); }
+    .gallery-item-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(10,10,15,0.7) 0%, transparent 50%);
+      opacity:0; transition:opacity 0.3s;
+      display:flex; align-items:flex-end; padding:16px;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity:1; }
+    .gallery-item-label { font-size:0.78rem; color:rgba(255,255,255,0.8); letter-spacing:0.06em; }
+
+    /* ===== LOCATION ===== */
+    .location-section { background:#0f0f18; }
+    .location-grid { display:grid; grid-template-columns:1fr 360px; gap:32px; align-items:start; }
+    .location-map iframe { width:100%; height:420px; border:0; border-radius:16px; filter:grayscale(0.3) invert(0.9) hue-rotate(180deg); }
+    .location-info {
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+      border-radius:16px; padding:32px;
+    }
+    .location-info h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:#fff; margin-bottom:16px; }
+    .location-detail { display:flex; gap:12px; margin-bottom:14px; }
+    .location-detail-icon { font-size:1rem; flex-shrink:0; margin-top:2px; }
+    .location-detail-text { font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.6; }
+    .location-nearby-title { font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin:20px 0 12px; }
+    .nearby-item { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.83rem; }
+    .nearby-name { color:rgba(255,255,255,0.7); }
+    .nearby-dist { color:var(--gold-light); font-size:0.78rem; }
+
+    /* ===== EVENTS ===== */
+    .events-section { background:var(--ink); }
+    .events-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .event-card { border-radius:16px; overflow:hidden; position:relative; height:240px; cursor:pointer; }
+    .event-card img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s var(--ease); filter:brightness(0.6); }
+    .event-card:hover img { transform:scale(1.06); filter:brightness(0.45); }
+    .event-overlay {
+      position:absolute; inset:0; padding:28px;
+      display:flex; flex-direction:column; justify-content:flex-end;
+    }
+    .event-title { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:#fff; margin-bottom:6px; }
+    .event-desc { font-size:0.82rem; color:rgba(255,255,255,0.6); }
+
+    /* ===== NEWSLETTER / EMAIL ===== */
+    .newsletter-section {
+      padding:80px 48px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(10,10,15,0) 100%);
+      border-top:1px solid rgba(201,168,76,0.12);
+    }
+    .newsletter-inner {
+      max-width:640px; margin:0 auto; text-align:center;
+    }
+    .newsletter-inner .section-h2 { margin-bottom:12px; }
+    .newsletter-inner .section-sub { margin:0 auto 36px; }
+    .newsletter-form {
+      display:flex; gap:10px;
+    }
+    .newsletter-input {
+      flex:1; padding:14px 20px; border-radius:100px;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14);
+      color:#fff; font-family:'DM Sans',sans-serif; font-size:0.9rem;
+      outline:none; transition:border-color 0.2s;
+    }
+    .newsletter-input::placeholder { color:rgba(255,255,255,0.35); }
+    .newsletter-input:focus { border-color:var(--gold); }
+    .newsletter-toast {
+      display:none; margin-top:14px;
+      font-size:0.85rem; color:#4caf9a;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section { background:#0f0f18; }
+    .contact-grid { display:grid; grid-template-columns:1fr 400px; gap:48px; }
+    .contact-form-card {
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px; padding:40px;
+    }
+    .form-field { margin-bottom:20px; }
+    .form-field label { display:block; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:8px; }
+    .form-field input, .form-field textarea, .form-field select {
+      width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1);
+      border-radius:10px; padding:12px 14px; color:#fff;
+      font-family:'DM Sans',sans-serif; font-size:0.9rem;
+      outline:none; transition:border-color 0.2s;
+      resize:none;
+    }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color:var(--gold); }
+    .form-field select option { background:#1a1a2e; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .contact-info-side { padding-top:8px; }
+    .contact-info-side h3 { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:#fff; margin-bottom:24px; }
+    .contact-detail { display:flex; gap:14px; margin-bottom:20px; align-items:flex-start; }
+    .contact-detail-icon {
+      width:40px; height:40px; border-radius:10px;
+      background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0;
+    }
+    .contact-detail-lbl { font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:4px; }
+    .contact-detail-val { font-size:0.9rem; color:rgba(255,255,255,0.8); }
+
+    /* ===== FAQ ===== */
+    .faq-section { background:var(--ink); }
+    .faq-list { max-width:720px; margin:0 auto; }
+    .faq-item { border-bottom:1px solid rgba(255,255,255,0.08); }
+    .faq-question {
+      width:100%; background:none; border:none; color:#fff;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:22px 0; text-align:left; cursor:pointer;
+      font-family:'DM Sans',sans-serif; font-size:0.95rem; font-weight:500;
+    }
+    .faq-arrow {
+      width:24px; height:24px; border-radius:50%;
+      border:1px solid rgba(255,255,255,0.15);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--gold-light); font-size:1.1rem; flex-shrink:0;
+      transition: transform 0.3s, background 0.2s;
+    }
+    .faq-item.open .faq-arrow { transform:rotate(45deg); background:rgba(201,168,76,0.1); }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s var(--ease); }
+    .faq-answer p { padding-bottom:20px; font-size:0.88rem; color:rgba(255,255,255,0.5); line-height:1.75; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background:#050508;
+      border-top:1px solid rgba(255,255,255,0.06);
+      padding:60px 48px 32px;
+    }
+    .footer-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr; gap:40px; margin-bottom:48px; }
+    .footer-brand { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:300; color:var(--gold-light); margin-bottom:12px; }
+    .footer-brand span { font-style:italic; }
+    .footer-desc { font-size:0.82rem; color:rgba(255,255,255,0.35); line-height:1.7; margin-bottom:20px; }
+    .footer-social { display:flex; gap:10px; }
+    .social-btn {
+      width:36px; height:36px; border-radius:8px;
+      border:1px solid rgba(255,255,255,0.1);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.85rem; color:rgba(255,255,255,0.5);
+      transition: border-color 0.2s, color 0.2s;
+      cursor:pointer;
+    }
+    .social-btn:hover { border-color:var(--gold); color:var(--gold-light); }
+    .footer-col-title { font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:16px; }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-links a { font-size:0.84rem; color:rgba(255,255,255,0.5); transition:color 0.2s; }
+    .footer-links a:hover { color:var(--gold-light); }
+    .footer-bottom { max-width:1100px; margin:0 auto; border-top:1px solid rgba(255,255,255,0.06); padding-top:24px; display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:0.75rem; color:rgba(255,255,255,0.25); }
+    .footer-crafted { font-size:0.75rem; color:rgba(255,255,255,0.2); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display:none; position:fixed; inset:0; z-index:200;
+      background:rgba(5,5,8,0.85); backdrop-filter:blur(12px);
+      align-items:center; justify-content:center; padding:24px;
+    }
+    .modal-overlay.open { display:flex; animation:fadeIn 0.25s; }
+    .modal-box {
+      background:#10101c; border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px; padding:40px; max-width:500px; width:100%;
+      position:relative; animation:slideUp 0.35s var(--ease);
+    }
+    .modal-close {
+      position:absolute; top:16px; right:16px;
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+      border-radius:50%; width:32px; height:32px; cursor:pointer;
+      color:rgba(255,255,255,0.5); font-size:1.1rem;
+      display:flex; align-items:center; justify-content:center;
+      transition:all 0.2s;
+    }
+    .modal-close:hover { background:rgba(255,255,255,0.12); color:#fff; }
+    .modal-title { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; color:#fff; margin-bottom:8px; }
+    .modal-sub { font-size:0.82rem; color:rgba(255,255,255,0.45); margin-bottom:28px; }
+    .star-rating { display:flex; gap:6px; margin-bottom:20px; }
+    .star-btn { font-size:1.6rem; cursor:pointer; color:rgba(255,255,255,0.2); transition:color 0.15s, transform 0.15s; }
+    .star-btn:hover, .star-btn.active { color:var(--gold-light); transform:scale(1.2); }
+    .modal-toast { display:none; margin-top:14px; font-size:0.85rem; color:#4caf9a; }
+
+    /* ===== ADMIN PANEL ===== */
+    .admin-bar {
+      position:fixed; bottom:24px; right:24px; z-index:150;
+    }
+    .admin-btn {
+      padding:12px 20px; border-radius:100px;
+      background:rgba(10,10,15,0.9); border:1px solid rgba(255,255,255,0.14);
+      color:rgba(255,255,255,0.6); font-size:0.78rem; font-weight:500;
+      cursor:pointer; backdrop-filter:blur(16px);
+      transition:all 0.2s; display:flex; align-items:center; gap:8px;
+    }
+    .admin-btn:hover { color:#fff; border-color:var(--gold); }
+    .admin-dot { width:6px; height:6px; border-radius:50%; background:#4caf9a; animation:pulse 2s infinite; }
+    .admin-modal { max-width:720px !important; }
+    .admin-tabs { display:flex; gap:2px; margin-bottom:24px; background:rgba(255,255,255,0.04); border-radius:10px; padding:4px; }
+    .admin-tab {
+      flex:1; padding:8px; border-radius:8px; border:none; background:none;
+      color:rgba(255,255,255,0.4); font-family:'DM Sans',sans-serif; font-size:0.8rem;
+      cursor:pointer; transition:all 0.2s;
+    }
+    .admin-tab.active { background:rgba(255,255,255,0.1); color:#fff; }
+    .admin-content { display:none; }
+    .admin-content.active { display:block; }
+    .db-table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+    .db-table th { color:rgba(255,255,255,0.35); font-weight:500; text-align:left; padding:8px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; }
+    .db-table td { padding:10px 8px; border-bottom:1px solid rgba(255,255,255,0.04); color:rgba(255,255,255,0.7); vertical-align:top; }
+    .db-badge { display:inline-block; padding:2px 8px; border-radius:100px; font-size:0.68rem; }
+    .badge-confirmed { background:rgba(76,175,154,0.15); color:#4caf9a; }
+    .badge-pending { background:rgba(201,168,76,0.15); color:var(--gold-light); }
+    .db-empty { text-align:center; padding:32px; color:rgba(255,255,255,0.25); font-size:0.85rem; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes scrollLine { 0%,100% { opacity:0.2; transform:scaleY(0.6); } 50% { opacity:1; transform:scaleY(1); } }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+    .reveal { opacity:0; transform:translateY(32px); transition:opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1024px) {
+      .rooms-grid { grid-template-columns:repeat(2,1fr); }
+      .amenities-grid { grid-template-columns:repeat(2,1fr); }
+      .reviews-header { grid-template-columns:1fr; }
+      .score-panel { min-width:unset; }
+      .location-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .booking-row { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:768px) {
+      .nav { padding:16px 24px; }
+      .nav.scrolled { padding:12px 24px; }
+      .nav-links { display:none; }
+      .nav-hamburger { display:flex; }
+      .nav-links.open {
+        display:flex; flex-direction:column; gap:0;
+        position:fixed; top:0; left:0; right:0; bottom:0;
+        background:rgba(10,10,15,0.97); z-index:99;
+        align-items:center; justify-content:center;
+      }
+      .nav-links.open li a { font-size:1.3rem; padding:14px; display:block; }
+      .section { padding:64px 24px; }
+      .booking-strip { padding:0 24px 48px; }
+      .booking-card { padding:24px 20px; }
+      .booking-row { grid-template-columns:1fr; }
+      .rooms-grid { grid-template-columns:1fr; }
+      .amenities-grid { grid-template-columns:1fr 1fr; }
+      .gallery-masonry { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .gallery-item:first-child { grid-column:1/3; grid-row:auto; }
+      .events-grid { grid-template-columns:1fr; }
+      .stats-grid { grid-template-columns:1fr 1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+      .newsletter-form { flex-direction:column; }
+      .score-cats-grid { grid-template-columns:1fr; }
+      .hero-ctas { flex-direction:column; align-items:center; }
+      .nav-book { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="nav-logo"><span>Italy</span> Condotel Darasa</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact" class="nav-book">Book Now</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="https://videos.pexels.com/video-files/3046108/3046108-sd_640_360_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ Darasa, Tanauan · Batangas, Philippines ✦</div>
+    <h1 class="hero-h1">Where <em>Luxury</em><br>Meets Comfort</h1>
+    <p class="hero-sub">An exceptional retreat inspired by the world's most beautiful destinations,<br>nestled in the heart of Batangas.</p>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="openModal('booking')">Reserve a Room</button>
+      <button class="btn-glass" onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">Explore Rooms</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Discover</span>
+  </div>
+</section>
+
+<!-- BOOKING WIDGET -->
+<div class="booking-strip">
+  <div class="booking-card reveal">
+    <div class="booking-label">✦ Check Availability</div>
+    <div class="booking-row" id="bookingRow">
+      <div class="booking-field">
+        <label>Check-in</label>
+        <input type="date" id="checkIn" />
+      </div>
+      <div class="booking-field">
+        <label>Check-out</label>
+        <input type="date" id="checkOut" />
+      </div>
+      <div class="booking-field">
+        <label>Adults</label>
+        <select id="adults">
+          <option>1</option><option selected>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+      <div class="booking-field">
+        <label>Children</label>
+        <select id="children">
+          <option selected>0</option><option>1</option><option>2</option><option>3</option>
+        </select>
+      </div>
+      <div class="booking-field">
+        <label>Room Type</label>
+        <select id="roomType">
+          <option>Any Room</option>
+          <option>Deluxe King</option>
+          <option>Superior King</option>
+          <option>Executive Suite</option>
+          <option>Junior Suite Pool View</option>
+          <option>Family Room</option>
+          <option>Japanese Style Room</option>
+          <option>Studio with Terrace</option>
+        </select>
+      </div>
+      <button class="booking-submit" onclick="submitBooking()">Check Availability →</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">9.6</div>
+      <div class="stat-lbl">Guest Score</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">78+</div>
+      <div class="stat-lbl">Verified Reviews</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12+</div>
+      <div class="stat-lbl">Room Types</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Moderated Reviews</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<section class="section rooms-section" id="rooms">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">✦ Accommodations</div>
+    <h2 class="section-h2 reveal">World-<em>Themed</em> Rooms</h2>
+    <p class="section-sub reveal">Each room is a portal to a different world — designed with meticulous attention to detail and crafted for extraordinary comfort.</p>
+    <div class="rooms-grid">
+      <!-- Room cards -->
+      <div class="room-card reveal" onclick="openModal('booking')">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&h=400&fit=crop" alt="Deluxe King Room" loading="lazy"/>
+          <div class="room-badge">Most Popular</div>
+        </div>
+        <div class="room-body">
+          <div class="room-title">Deluxe King Room</div>
+          <div class="room-capacity">👥 Up to 2 guests</div>
+          <div class="room-amenities">
+            <span class="room-tag">🛏 King Bed</span>
+            <span class="room-tag">📺 Smart TV</span>
+            <span class="room-tag">🚿 Rain Shower</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">₱4,500 <span>/ night</span></div>
+            <button class="room-btn">Book →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal" onclick="openModal('booking')">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1559899676-f752d39f0f18?w=600&h=400&fit=crop" alt="Superior King Room" loading="lazy"/>
+        </div>
+        <div class="room-body">
+          <div class="room-title">Superior King Room</div>
+          <div class="room-capacity">👥 Up to 2 guests</div>
+          <div class="room-amenities">
+            <span class="room-tag">🛏 King Bed</span>
+            <span class="room-tag">💼 Work Desk</span>
+            <span class="room-tag">🌆 City View</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">₱5,500 <span>/ night</span></div>
+            <button class="room-btn">Book →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal" onclick="openModal('booking')">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop" alt="Executive Suite" loading="lazy"/>
+          <div class="room-badge">Premium</div>
+        </div>
+        <div class="room-body">
+          <div class="room-title">Executive Suite</div>
+          <div class="room-capacity">👥 Up to 4 guests</div>
+          <div class="room-amenities">
+            <span class="room-tag">🛏 2 Beds</span>
+            <span class="room-tag">🛋 Living Room</span>
+            <span class="room-tag">🏊 Jacuzzi</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">₱8,500 <span>/ night</span></div>
+            <button class="room-btn">Book →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal" onclick="openModal('booking')">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1566665556112-652d40c9f29b?w=600&h=400&fit=crop" alt="Junior Suite Pool View" loading="lazy"/>
+        </div>
+        <div class="room-body">
+          <div class="room-title">Junior Suite Pool View</div>
+          <div class="room-capacity">👥 Up to 3 guests</div>
+          <div class="room-amenities">
+            <span class="room-tag">🏊 Pool View</span>
+            <span class="room-tag">🛏 King Bed</span>
+            <span class="room-tag">🛋 Sofa Area</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">₱6,500 <span>/ night</span></div>
+            <button class="room-btn">Book →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal" onclick="openModal('booking')">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1520631892514-51b3b3190e18?w=600&h=400&fit=crop" alt="Family Room" loading="lazy"/>
+        </div>
+        <div class="room-body">
+          <div class="room-title">Family Room</div>
+          <div class="room-capacity">👥 Up to 6 guests</div>
+          <div class="room-amenities">
+            <span class="room-tag">🛏 3 Beds</span>
+            <span class="room-tag">👨‍👩‍👧 Kids Area</span>
+            <span class="room-tag">🎮 Gaming</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">₱9,500 <span>/ night</span></div>
+            <button class="room-btn">Book →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal" onclick="openModal('booking')">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1518917629906-fcb305451c01?w=600&h=400&fit=crop" alt="Japanese Style Room" loading="lazy"/>
+          <div class="room-badge">Signature</div>
+        </div>
+        <div class="room-body">
+          <div class="room-title">Japanese Style Room</div>
+          <div class="room-capacity">👥 Up to 4 guests</div>
+          <div class="room-amenities">
+            <span class="room-tag">🛁 Onsen Bath</span>
+            <span class="room-tag">🎎 Tatami</span>
+            <span class="room-tag">🌸 Traditional</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">₱7,500 <span>/ night</span></div>
+            <button class="room-btn">Book →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="section amenities-section" id="amenities">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">✦ Facilities</div>
+    <h2 class="section-h2 reveal">Premium <em>Amenities</em></h2>
+    <p class="section-sub reveal">Every detail thoughtfully curated for your comfort and convenience.</p>
+    <div class="amenities-grid reveal">
+      <div class="amenity-card">
+        <div class="amenity-icon">📶</div>
+        <div class="amenity-title">Free High-Speed WiFi</div>
+        <div class="amenity-desc">Ultra-fast fiber connectivity across every corner of the property</div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">✈️</div>
+        <div class="amenity-title">Airport Shuttle</div>
+        <div class="amenity-desc">Complimentary transfer to and from NAIA Airport</div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🍽️</div>
+        <div class="amenity-title">Italian Breakfast</div>
+        <div class="amenity-desc">Authentic Italian buffet served daily 6:30–10:00 AM</div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🅿️</div>
+        <div class="amenity-title">Secured Parking</div>
+        <div class="amenity-desc">Free guarded parking with 24/7 CCTV surveillance</div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">👨‍👩‍👧‍👦</div>
+        <div class="amenity-title">Family Friendly</div>
+        <div class="amenity-desc">Dedicated play areas and services for little explorers</div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🐾</div>
+        <div class="amenity-title">Pet Friendly</div>
+        <div class="amenity-desc">Bring your furry companion — they're welcome here</div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🏊</div>
+        <div class="amenity-title">Swimming Pool</div>
+        <div class="amenity-desc">Pristine pool available to guests daily</div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-icon">🕐</div>
+        <div class="amenity-title">24/7 Concierge</div>
+        <div class="amenity-desc">Round-the-clock guest services, always at your call</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">✦ Gallery</div>
+    <h2 class="section-h2 reveal">A Glimpse of <em>Paradise</em></h2>
+    <p class="section-sub reveal">See what awaits you.</p>
+    <div class="gallery-masonry reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop" alt="Property" loading="lazy"/>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">The Property</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&h=300&fit=crop" alt="Room" loading="lazy"/>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Deluxe King Room</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=500&h=300&fit=crop" alt="Dining" loading="lazy"/>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Dining Experience</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=500&h=300&fit=crop" alt="Terrace" loading="lazy"/>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Private Terrace</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&h=300&fit=crop" alt="Pool" loading="lazy"/>
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Pool Area</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">✦ Guest Reviews</div>
+    <h2 class="section-h2 reveal">What Guests <em>Say</em></h2>
+    <div class="reviews-header reveal">
+      <!-- Score Panel (Booking.com style) -->
+      <div class="score-panel">
+        <div class="score-big">
+          <div class="score-num">9.6</div>
+          <div>
+            <div class="score-label">Exceptional</div>
+            <div class="score-count">78 reviews</div>
+          </div>
+        </div>
+        <div class="score-authentic">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#4caf9a"/><path d="M4.5 7l2 2 3-3" stroke="#4caf9a" stroke-width="1.5" stroke-linecap="round"/></svg>
+          We moderate 100% of reviews for authenticity
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-cats-title">Categories</div>
+        <div class="score-cats-grid">
+          <div class="score-cat">
+            <div class="score-cat-name">Staff <strong>9.7</strong></div>
+            <div class="score-bar-bg"><div class="score-bar-fill" data-w="97"></div></div>
+          </div>
+          <div class="score-cat">
+            <div class="score-cat-name">Facilities <strong>9.8</strong></div>
+            <div class="score-bar-bg"><div class="score-bar-fill" data-w="98"></div></div>
+          </div>
+          <div class="score-cat">
+            <div class="score-cat-name">Cleanliness <strong>9.7</strong></div>
+            <div class="score-bar-bg"><div class="score-bar-fill" data-w="97"></div></div>
+          </div>
+          <div class="score-cat">
+            <div class="score-cat-name">Comfort <strong>9.8</strong></div>
+            <div class="score-bar-bg"><div class="score-bar-fill" data-w="98"></div></div>
+          </div>
+          <div class="score-cat">
+            <div class="score-cat-name">Value <strong>9.5</strong></div>
+            <div class="score-bar-bg"><div class="score-bar-fill" data-w="95"></div></div>
+          </div>
+          <div class="score-cat">
+            <div class="score-cat-name">Location <strong>9.1</strong></div>
+            <div class="score-bar-bg"><div class="score-bar-fill" data-w="91"></div></div>
+          </div>
+          <div class="score-cat">
+            <div class="score-cat-name">Free WiFi <strong>10</strong></div>
+            <div class="score-bar-bg"><div class="score-bar-fill" data-w="100"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Cards -->
+      <div class="reviews-right">
+        <div class="reviews-cards" id="reviewsContainer">
+          <!-- Populated by JS + localStorage -->
+        </div>
+        <button class="review-add-btn" onclick="openModal('review')">✦ Write a Review</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section location-section" id="location">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">✦ Location</div>
+    <h2 class="section-h2 reveal">Find <em>Us</em></h2>
+    <div class="location-grid reveal">
+      <div class="location-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3877.8487921156803!2d121.32180072346878!3d14.072833671823223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd6f5e5e5e5e5d%3A0x5e5e5e5e5e5e5e5e!2sDarasa%2C%20Tanauan%2C%20Batangas!5e0!3m2!1sen!2sph!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div class="location-info">
+        <h3>Italy Condotel Darasa</h3>
+        <div class="location-detail">
+          <div class="location-detail-icon">📍</div>
+          <div class="location-detail-text">781-C President Laurel Highway, Darasa, Tanauan City, Batangas, Philippines</div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">📞</div>
+          <div class="location-detail-text">+63 917 123 4567</div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon">📧</div>
+          <div class="location-detail-text">hello@italycondotel.com</div>
+        </div>
+        <div class="location-nearby-title">Nearby Attractions</div>
+        <div class="nearby-item"><span class="nearby-name">🏞️ Soledad Park</span><span class="nearby-dist">5 min</span></div>
+        <div class="nearby-item"><span class="nearby-name">🏪 Tanauan Plaza</span><span class="nearby-dist">3 min</span></div>
+        <div class="nearby-item"><span class="nearby-name">🚴 Lipa Bike Park</span><span class="nearby-dist">10 min</span></div>
+        <div class="nearby-item"><span class="nearby-name">☕ Coffee Spots</span><span class="nearby-dist">2 min</span></div>
+        <div class="nearby-item"><span class="nearby-name">✈️ NAIA Airport</span><span class="nearby-dist">45 min</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section events-section">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">✦ Events</div>
+    <h2 class="section-h2 reveal">Celebrations &amp; <em>Gatherings</em></h2>
+    <p class="section-sub reveal">The perfect venue for life's most cherished moments.</p>
+    <div class="events-grid reveal">
+      <div class="event-card">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f19106c4bf?w=700&h=400&fit=crop" alt="Birthday" loading="lazy"/>
+        <div class="event-overlay">
+          <div class="event-title">Birthday Celebrations</div>
+          <div class="event-desc">Unforgettable parties tailored to your vision</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=700&h=400&fit=crop" alt="Family" loading="lazy"/>
+        <div class="event-overlay">
+          <div class="event-title">Family Gatherings</div>
+          <div class="event-desc">Create lasting memories with those you love</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&h=400&fit=crop" alt="Private" loading="lazy"/>
+        <div class="event-overlay">
+          <div class="event-title">Private Events</div>
+          <div class="event-desc">Exclusive spaces for intimate occasions</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=700&h=400&fit=crop" alt="Corporate" loading="lazy"/>
+        <div class="event-overlay">
+          <div class="event-title">Corporate Meetings</div>
+          <div class="event-desc">Professional facilities and full catering services</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal" style="text-align:center">✦ FAQ</div>
+    <h2 class="section-h2 reveal" style="text-align:center">Frequently Asked <em>Questions</em></h2>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you serve breakfast?</span>
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-answer"><p>Yes! We serve a complimentary Italian breakfast buffet daily from 6:30 AM to 10:00 AM, featuring authentic Italian pastries, fresh fruits, and local specialties.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Is parking available?</span>
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-answer"><p>Absolutely! Free secured parking is available for all guests with 24/7 CCTV monitoring.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Are pets allowed?</span>
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-answer"><p>Yes, we are pet friendly. Bring your furry companions with a small additional fee — please inform us in advance.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Is there an airport shuttle?</span>
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-answer"><p>We offer complimentary shuttle service to and from NAIA Airport. Pre-booking required at least 24 hours in advance.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What are the check-in and check-out times?</span>
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-answer"><p>Standard check-in is 2:00 PM and check-out is 11:00 AM. Early check-in and late check-out are available upon request, subject to availability.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">✦ Contact</div>
+    <h2 class="section-h2 reveal">Get in <em>Touch</em></h2>
+    <div class="contact-grid reveal">
+      <div class="contact-form-card">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Full Name</label>
+            <input type="text" id="cName" placeholder="Your name"/>
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" id="cEmail" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Phone</label>
+          <input type="tel" id="cPhone" placeholder="+63 xxx xxxx"/>
+        </div>
+        <div class="form-field">
+          <label>Room of Interest</label>
+          <select id="cRoom">
+            <option value="">Select a room...</option>
+            <option>Deluxe King Room</option>
+            <option>Superior King Room</option>
+            <option>Executive Suite</option>
+            <option>Junior Suite Pool View</option>
+            <option>Family Room</option>
+            <option>Japanese Style Room</option>
+            <option>Studio with Terrace</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea id="cMsg" rows="4" placeholder="Tell us about your inquiry..."></textarea>
+        </div>
+        <button class="btn-gold" style="width:100%;border:none;font-size:0.88rem;" onclick="submitContact()">Send Inquiry →</button>
+        <div id="contactToast" class="modal-toast"></div>
+      </div>
+      <div class="contact-info-side">
+        <h3>Contact <em style="font-style:italic;color:var(--gold-light)">Information</em></h3>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div>
+            <div class="contact-detail-lbl">Address</div>
+            <div class="contact-detail-val">781-C President Laurel Highway, Darasa, Tanauan City, Batangas</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div>
+            <div class="contact-detail-lbl">Phone</div>
+            <div class="contact-detail-val">+63 917 123 4567</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <div>
+            <div class="contact-detail-lbl">Email</div>
+            <div class="contact-detail-val">hello@italycondotel.com</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div>
+            <div class="contact-detail-lbl">Guest Services</div>
+            <div class="contact-detail-val">Available 24 hours, 7 days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="section-eyebrow" style="text-align:center">✦ Stay Updated</div>
+    <h2 class="section-h2" style="text-align:center;margin-bottom:12px;">Exclusive <em>Offers</em></h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto 32px;">Subscribe to receive special deals, seasonal packages, and updates from Italy Condotel Darasa.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" id="nlEmail" placeholder="Enter your email address"/>
+      <button class="btn-gold" style="border:none;padding:14px 28px;border-radius:100px;font-size:0.85rem;font-weight:600;white-space:nowrap;" onclick="subscribeNewsletter()">Subscribe →</button>
+    </div>
+    <div class="newsletter-toast" id="nlToast">✦ You're subscribed! Watch your inbox for exclusive offers.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><span>Italy</span> Condotel Darasa</div>
+      <div class="footer-desc">Experience luxury and comfort in the heart of Batangas, Philippines. Where every stay is a journey.</div>
+      <div class="footer-social">
+        <div class="social-btn">f</div>
+        <div class="social-btn">ig</div>
+        <div class="social-btn">𝕏</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Policies</div>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Hours</div>
+      <div style="font-size:0.84rem;color:rgba(255,255,255,0.5);line-height:2;">
+        <div>Check-in: 2:00 PM</div>
+        <div>Check-out: 11:00 AM</div>
+        <div>Breakfast: 6:30–10:00 AM</div>
+        <div>Front Desk: 24/7</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Italy Condotel Darasa. All rights reserved.</div>
+    <div class="footer-crafted">Crafted with luxury in mind.</div>
+  </div>
+</footer>
+
+<!-- ADMIN BUTTON -->
+<div class="admin-bar">
+  <button class="admin-btn" onclick="openModal('admin')">
+    <div class="admin-dot"></div> Admin Panel
+  </button>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal-booking">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('booking')">×</button>
+    <div class="modal-title">Reserve a Room</div>
+    <div class="modal-sub">Complete your booking details below.</div>
+    <div class="form-field">
+      <label>Full Name</label>
+      <input type="text" id="bName" placeholder="Your full name"/>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label>Check-in</label>
+        <input type="date" id="bCheckIn"/>
+      </div>
+      <div class="form-field">
+        <label>Check-out</label>
+        <input type="date" id="bCheckOut"/>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Room Type</label>
+      <select id="bRoom">
+        <option>Deluxe King Room — ₱4,500/night</option>
+        <option>Superior King Room — ₱5,500/night</option>
+        <option>Executive Suite — ₱8,500/night</option>
+        <option>Junior Suite Pool View — ₱6,500/night</option>
+        <option>Family Room — ₱9,500/night</option>
+        <option>Japanese Style Room — ₱7,500/night</option>
+        <option>Studio with Terrace — ₱5,000/night</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" id="bEmail" placeholder="your@email.com"/>
+    </div>
+    <button class="btn-gold" style="width:100%;border:none;font-size:0.88rem;margin-top:4px;" onclick="confirmBooking()">Confirm Booking →</button>
+    <div class="modal-toast" id="bookingToast"></div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="modal-review">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('review')">×</button>
+    <div class="modal-title">Write a Review</div>
+    <div class="modal-sub">Share your experience at Italy Condotel Darasa.</div>
+    <div class="form-row">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" id="rName" placeholder="Full name"/>
+      </div>
+      <div class="form-field">
+        <label>Country</label>
+        <input type="text" id="rCountry" placeholder="e.g. Philippines"/>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Review Title</label>
+      <input type="text" id="rTitle" placeholder="e.g. Amazing experience!"/>
+    </div>
+    <div class="form-field" style="margin-bottom:8px;">
+      <label>Your Score</label>
+      <div class="star-rating" id="starRating">
+        <span class="star-btn" data-val="1" onclick="setRating(1)">★</span>
+        <span class="star-btn" data-val="2" onclick="setRating(2)">★</span>
+        <span class="star-btn" data-val="3" onclick="setRating(3)">★</span>
+        <span class="star-btn" data-val="4" onclick="setRating(4)">★</span>
+        <span class="star-btn" data-val="5" onclick="setRating(5)">★</span>
+        <span class="star-btn" data-val="6" onclick="setRating(6)">★</span>
+        <span class="star-btn" data-val="7" onclick="setRating(7)">★</span>
+        <span class="star-btn" data-val="8" onclick="setRating(8)">★</span>
+        <span class="star-btn" data-val="9" onclick="setRating(9)">★</span>
+        <span class="star-btn" data-val="10" onclick="setRating(10)">★</span>
+      </div>
+      <span id="ratingVal" style="font-size:0.8rem;color:var(--gold-light);"></span>
+    </div>
+    <div class="form-field">
+      <label>Your Review</label>
+      <textarea id="rText" rows="4" placeholder="Tell others about your stay..."></textarea>
+    </div>
+    <button class="btn-gold" style="width:100%;border:none;font-size:0.88rem;" onclick="submitReview()">Submit Review →</button>
+    <div class="modal-toast" id="reviewToast"></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="modal-admin">
+  <div class="modal-box admin-modal">
+    <button class="modal-close" onclick="closeModal('admin')">×</button>
+    <div class="modal-title">Admin Panel</div>
+    <div class="modal-sub">Manage bookings, reviews, and subscribers.</div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('bookings',this)">Bookings</button>
+      <button class="admin-tab" onclick="switchAdminTab('reviews',this)">Reviews</button>
+      <button class="admin-tab" onclick="switchAdminTab('subscribers',this)">Subscribers</button>
+    </div>
+    <div class="admin-content active" id="admin-bookings">
+      <table class="db-table">
+        <thead><tr><th>Name</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead>
+        <tbody id="bookingsTable"></tbody>
+      </table>
+    </div>
+    <div class="admin-content" id="admin-reviews">
+      <table class="db-table">
+        <thead><tr><th>Name</th><th>Country</th><th>Score</th><th>Title</th><th>Date</th></tr></thead>
+        <tbody id="reviewsTable"></tbody>
+      </table>
+    </div>
+    <div class="admin-content" id="admin-subscribers">
+      <table class="db-table">
+        <thead><tr><th>Email</th><th>Subscribed At</th></tr></thead>
+        <tbody id="subscribersTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATABASE (localStorage) =====
+const DB = {
+  get(k) { try { return JSON.parse(localStorage.getItem('condotel_'+k)) || []; } catch(e){ return []; } },
+  set(k,v) { localStorage.setItem('condotel_'+k, JSON.stringify(v)); },
+  push(k,item) { const d=DB.get(k); d.push(item); DB.set(k,d); }
+};
+
+// Seed default reviews if none exist
+function seedReviews() {
+  if(DB.get('reviews').length === 0) {
+    const defaults = [
+      { name:'Maria Santos', country:'🇵🇭 Philippines', score:10, title:'Absolutely Pristine', text:'The rooms are impeccably clean, and the attention to detail is extraordinary. We felt like we were staying in a five-star luxury resort.', date:'June 2025' },
+      { name:'John Martinez', country:'🇺🇸 USA', score:10, title:'Exceptional Service', text:'The staff goes above and beyond to ensure your comfort. Every request was handled with grace and professionalism.', date:'May 2025' },
+      { name:'Sarah Johnson', country:'🇬🇧 United Kingdom', score:9, title:'Best Beds Ever', text:"I've stayed in many luxury hotels, and the beds here are among the most comfortable I've ever experienced. Slept like a baby!", date:'April 2025' },
+      { name:'Robert Lee', country:'🇸🇬 Singapore', score:10, title:'Incredible Value', text:'For the price, this hotel offers incredible value. The facilities and service rival much more expensive properties.', date:'March 2025' },
+    ];
+    DB.set('reviews', defaults);
+  }
+}
+
+// ===== RENDER REVIEWS =====
+function renderReviews() {
+  const reviews = DB.get('reviews');
+  const container = document.getElementById('reviewsContainer');
+  container.innerHTML = reviews.slice(-5).reverse().map(r => `
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-meta">
+          <div class="review-avatar">${r.name.charAt(0)}</div>
+          <div>
+            <div class="review-name">${r.name}</div>
+            <div class="review-origin">${r.country}</div>
+          </div>
+        </div>
+        <div class="review-score-badge">${r.score}</div>
+      </div>
+      <div class="review-title">"${r.title}"</div>
+      <div class="review-text">${r.text}</div>
+      <div class="review-date">${r.date}</div>
+    </div>
+  `).join('');
+}
+
+// ===== MODAL =====
+function openModal(id) {
+  document.getElementById('modal-'+id).classList.add('open');
+  if(id === 'admin') refreshAdminTables();
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById('modal-'+id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); document.body.style.overflow = ''; });
+});
+
+// ===== STAR RATING =====
+let currentRating = 0;
+function setRating(val) {
+  currentRating = val;
+  document.querySelectorAll('.star-btn').forEach((s,i) => s.classList.toggle('active', i < val));
+  document.getElementById('ratingVal').textContent = val + '/10';
+}
+
+// ===== BOOKING =====
+function submitBooking() {
+  const ci = document.getElementById('checkIn').value;
+  const co = document.getElementById('checkOut').value;
+  const rt = document.getElementById('roomType').value;
+  if(!ci || !co) { alert('Please select check-in and check-out dates.'); return; }
+  openModal('booking');
+  document.getElementById('bCheckIn').value = ci;
+  document.getElementById('bCheckOut').value = co;
+  document.getElementById('bRoom').value = rt;
+}
+function confirmBooking() {
+  const name = document.getElementById('bName').value.trim();
+  const ci = document.getElementById('bCheckIn').value;
+  const co = document.getElementById('bCheckOut').value;
+  const room = document.getElementById('bRoom').value;
+  const email = document.getElementById('bEmail').value.trim();
+  if(!name||!ci||!co||!email) { showToast('bookingToast','Please fill all fields.','#e57373'); return; }
+  DB.push('bookings', { name, checkIn:ci, checkOut:co, room, email, status:'Confirmed', createdAt: new Date().toLocaleString() });
+  showToast('bookingToast','✦ Booking confirmed! We\'ll contact you shortly.','#4caf9a');
+  setTimeout(()=>closeModal('booking'),2200);
+}
+
+// ===== REVIEW SUBMIT =====
+function submitReview() {
+  const name = document.getElementById('rName').value.trim();
+  const country = document.getElementById('rCountry').value.trim();
+  const title = document.getElementById('rTitle').value.trim();
+  const text = document.getElementById('rText').value.trim();
+  if(!name||!title||!text||currentRating===0) { showToast('reviewToast','Please fill all fields and select a score.','#e57373'); return; }
+  const now = new Date();
+  DB.push('reviews', { name, country: '🌍 '+country, score:currentRating, title, text, date: now.toLocaleDateString('en-US',{month:'long',year:'numeric'}) });
+  renderReviews();
+  showToast('reviewToast','✦ Thank you for your review!','#4caf9a');
+  setTimeout(()=>closeModal('review'),2000);
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+  const email = document.getElementById('nlEmail').value.trim();
+  if(!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+  const subs = DB.get('subscribers');
+  if(subs.find(s=>s.email===email)) {
+    document.getElementById('nlToast').style.display='block';
+    document.getElementById('nlToast').textContent='You are already subscribed!';
+    return;
+  }
+  DB.push('subscribers', { email, date: new Date().toLocaleString() });
+  document.getElementById('nlEmail').value='';
+  const t = document.getElementById('nlToast');
+  t.style.display='block';
+  t.textContent='✦ You\'re subscribed! Watch your inbox for exclusive offers.';
+}
+
+// ===== CONTACT =====
+function submitContact() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  if(!name||!email||!msg) { showToast('contactToast','Please fill required fields.','#e57373'); return; }
+  DB.push('inquiries', { name, email, phone, room: document.getElementById('cRoom').value, msg, date: new Date().toLocaleString() });
+  showToast('contactToast','✦ Inquiry sent! We\'ll get back to you within 24 hours.','#4caf9a');
+  ['cName','cEmail','cPhone','cMsg'].forEach(id => document.getElementById(id).value='');
+}
+
+// ===== ADMIN =====
+function switchAdminTab(name, btn) {
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('admin-'+name).classList.add('active');
+  refreshAdminTables();
+}
+function refreshAdminTables() {
+  // Bookings
+  const bookings = DB.get('bookings');
+  const bt = document.getElementById('bookingsTable');
+  bt.innerHTML = bookings.length ? bookings.map(b=>`<tr><td>${b.name}</td><td>${b.room.split('—')[0]}</td><td>${b.checkIn}</td><td>${b.checkOut}</td><td><span class="db-badge badge-confirmed">${b.status}</span></td></tr>`).join('') : `<tr><td colspan="5" class="db-empty">No bookings yet</td></tr>`;
+  // Reviews
+  const reviews = DB.get('reviews');
+  const rt2 = document.getElementById('reviewsTable');
+  rt2.innerHTML = reviews.length ? reviews.map(r=>`<tr><td>${r.name}</td><td>${r.country}</td><td><strong>${r.score}</strong></td><td>${r.title}</td><td>${r.date}</td></tr>`).join('') : `<tr><td colspan="5" class="db-empty">No reviews yet</td></tr>`;
+  // Subscribers
+  const subs = DB.get('subscribers');
+  const st = document.getElementById('subscribersTable');
+  st.innerHTML = subs.length ? subs.map(s=>`<tr><td>${s.email}</td><td>${s.date}</td></tr>`).join('') : `<tr><td colspan="2" class="db-empty">No subscribers yet</td></tr>`;
+}
+
+// ===== TOAST =====
+function showToast(id, msg, color) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.color = color;
+  el.style.display = 'block';
+}
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== HAMBURGER =====
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.getElementById('navLinks').querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// ===== REVEAL ON SCROLL =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== SCORE BARS ANIMATION =====
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.score-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+      barObserver.unobserve(e.target);
+    }
+  });
+}, { threshold:0.3 });
+document.querySelectorAll('.score-panel').forEach(el => barObserver.observe(el));
+
+// ===== FAQ =====
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+  if(!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+// ===== INIT =====
+seedReviews();
+renderReviews();
+
+// Set default dates
+const today = new Date();
+const tomorrow = new Date(today); tomorrow.setDate(today.getDate()+1);
+const fmt = d => d.toISOString().split('T')[0];
+['checkIn','bCheckIn'].forEach(id => { const el=document.getElementById(id); if(el) el.value = fmt(today); });
+['checkOut','bCheckOut'].forEach(id => { const el=document.getElementById(id); if(el) el.value = fmt(tomorrow); });
+</script>
+</body>
+</html>
